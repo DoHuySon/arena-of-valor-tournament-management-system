@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký giải đấu thành công</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        .email-container {
+            max-width: 600px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .email-header {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .email-header h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .email-body {
+            padding: 40px 30px;
+            line-height: 1.6;
+        }
+
+        .email-footer {
+            background-color: #f8f9fa;
+            padding: 20px 30px;
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .email-footer p {
+            margin: 5px 0;
+        }
+
+        .content {
+            font-size: 16px;
+            color: #444;
+        }
+
+        .success-icon {
+            font-size: 48px;
+            text-align: center;
+            margin: 0 0 20px 0;
+        }
+
+        .success-box {
+            background-color: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 6px;
+        }
+
+        .success-box h2 {
+            color: #155724;
+            margin: 0 0 10px 0;
+            font-size: 18px;
+        }
+
+        .success-box p {
+            margin: 0;
+            color: #155724;
+        }
+
+        .info-box {
+            background-color: #f8f9fa;
+            border-left: 4px solid #28a745;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 6px;
+        }
+
+        .info-box p {
+            margin: 8px 0;
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: #555;
+        }
+
+        .info-value {
+            color: #333;
+        }
+
+        .button-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .button {
+            background-color: #28a745;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .note-section {
+            margin-top: 30px;
+        }
+
+        .note-section ul {
+            padding-left: 20px;
+        }
+
+        .note-section li {
+            margin: 8px 0;
+        }
+
+        @media only screen and (max-width: 600px) {
+            .email-container {
+                margin: 10px;
+                border-radius: 0;
+            }
+
+            .email-header,
+            .email-body,
+            .email-footer {
+                padding: 20px;
+            }
+
+            .success-icon {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="email-container">
+        <!-- Header -->
+        <div class="email-header">
+            <h1>ĐĂNG KÝ GIẢI ĐẤU THÀNH CÔNG</h1>
+        </div>
+
+        <!-- Body -->
+        <div class="email-body">
+            <div class="content">
+                <p>Kính gửi <strong th:text="${memberName}">Thành viên</strong>,</p>
+
+                <div class="success-box">
+                    <h2>Chúc mừng!</h2>
+                    <p>Đội của bạn đã đăng ký thành công và thanh toán lệ phí giải đấu.</p>
+                </div>
+
+                <p>Đội <strong th:text="${teamName}">Tên đội</strong> của bạn đã chính thức được xác nhận tham gia giải
+                    đấu <strong th:text="${tournamentName}">Tên giải đấu</strong>.</p>
+
+                <div class="info-box">
+                    <p><span class="info-label">Giải đấu:</span> <span class="info-value"
+                            th:text="${tournamentName}">Tên giải đấu</span></p>
+                    <p><span class="info-label">Đội thi đấu:</span> <span class="info-value"
+                            th:text="${teamName}">Tên đội</span></p>
+                    <p><span class="info-label">Trạng thái:</span> <span class="info-value"
+                            style="color: #28a745; font-weight: bold;">Đã xác nhận</span></p>
+                </div>
+
+                <div class="button-container">
+                    <p style="margin-bottom: 10px;">Xem chi tiết giải đấu và lịch thi đấu tại:</p>
+                    <a th:href="${frontendBaseUrl} + '/tournaments/' + ${tournamentId}" class="button" target="_blank"
+                        style="color: white; text-decoration: none;">Xem Chi Tiết Giải Đấu</a>
+                </div>
+
+                <div class="note-section">
+                    <p><strong>Lưu ý:</strong></p>
+                    <ul>
+                        <li>Vui lòng theo dõi thông tin về lịch thi đấu và các thông báo từ ban tổ chức</li>
+                        <li>Đảm bảo đội hình của bạn có mặt đúng giờ vào ngày thi đấu</li>
+                        <li>Kiểm tra email và thông báo thường xuyên để không bỏ lỡ thông tin quan trọng</li>
+                    </ul>
+                </div>
+
+                <p style="margin-top: 30px;">Chúc đội của bạn thi đấu thành công và giành được kết quả tốt nhất!</p>
+
+                <p>Trân trọng,<br>
+                    <strong>Ban Tổ Chức Giải Đấu</strong>
+                </p>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Email này được gửi tự động. Vui lòng không trả lời email này.</p>
+            <p>© 2025 Arena of Valor Tournament Management System</p>
+        </div>
+    </div>
+</body>
+
+</html>

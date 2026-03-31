@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nhắc nhở thanh toán lệ phí</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            background-color: #ffffff;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #4CAF50;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            color: #4CAF50;
+            margin: 0;
+            font-size: 24px;
+        }
+        .content {
+            margin-bottom: 30px;
+        }
+        .info-box {
+            background-color: #f8f9fa;
+            border-left: 4px solid #4CAF50;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .info-box p {
+            margin: 8px 0;
+        }
+        .info-label {
+            font-weight: bold;
+            color: #555;
+        }
+        .info-value {
+            color: #333;
+        }
+        .warning-box {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .amount {
+            font-size: 24px;
+            font-weight: bold;
+            color: #4CAF50;
+        }
+        .footer {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            margin-top: 30px;
+            color: #777;
+            font-size: 14px;
+        }
+        .greeting {
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔔 NHẮC NHỞ THANH TOÁN LỆ PHÍ</h1>
+        </div>
+        
+        <div class="content">
+            <p class="greeting">Kính gửi <strong th:text="${leaderName}">Thành viên</strong>,</p>
+            
+            <p>Chúng tôi nhận thấy đội <strong th:text="${teamName}">Tên đội</strong> mà bạn tham gia đã đăng ký giải đấu nhưng chưa hoàn tất thanh toán lệ phí.</p>
+            
+            <div class="info-box">
+                <p><span class="info-label">Giải đấu:</span> <span class="info-value" th:text="${tournamentTitle}">Tên giải đấu</span></p>
+                <p><span class="info-label">Đội thi đấu:</span> <span class="info-value" th:text="${teamName}">Tên đội</span></p>
+                <p><span class="info-label">Lệ phí đăng ký:</span> <span class="amount" th:text="${registrationFee} + ' VNĐ'">0 VNĐ</span></p>
+                <p><span class="info-label">Hạn đóng đăng ký:</span> <span class="info-value" th:text="${closingDate}">DD/MM/YYYY HH:mm</span></p>
+            </div>
+            
+            <div class="warning-box">
+                <p><strong>⚠️ Lưu ý quan trọng:</strong></p>
+                <p>Vui lòng hoàn tất thanh toán trước thời hạn để đảm bảo quyền tham gia giải đấu. Các đội chưa thanh toán sẽ không được xác nhận tham gia.</p>
+            </div>
+            
+            <p>Nếu bạn đã thanh toán, vui lòng bỏ qua email này. Trong trường hợp cần hỗ trợ, xin vui lòng liên hệ với ban tổ chức.</p>
+            
+            <p>Trân trọng,<br>
+            <strong>Ban Tổ Chức Giải Đấu</strong></p>
+        </div>
+        
+        <div class="footer">
+            <p>Email này được gửi tự động. Vui lòng không trả lời email này.</p>
+            <p>© 2025 Arena of Valor Tournament Management System</p>
+        </div>
+    </div>
+</body>
+</html>

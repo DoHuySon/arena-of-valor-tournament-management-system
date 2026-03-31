@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mời làm trọng tài</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #4F46E5;
+        }
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            color: #4F46E5;
+        }
+        h1 {
+            color: #4F46E5;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        .credentials {
+            background-color: #F3F4F6;
+            padding: 20px;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+        .credential-item {
+            margin: 10px 0;
+            font-size: 14px;
+        }
+        .credential-label {
+            font-weight: bold;
+            color: #6B7280;
+        }
+        .credential-value {
+            color: #111827;
+            font-family: 'Courier New', monospace;
+            background-color: #fff;
+            padding: 5px 10px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-left: 10px;
+        }
+        .button {
+            display: inline-block;
+            padding: 14px 32px;
+            background-color: #4F46E5;
+            color: #ffffff !important;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .button:hover {
+            background-color: #4338CA;
+        }
+        .info-box {
+            background-color: #DBEAFE;
+            border-left: 4px solid #3B82F6;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #E5E7EB;
+            text-align: center;
+            font-size: 12px;
+            color: #6B7280;
+        }
+        .warning {
+            background-color: #FEE2E2;
+            border-left: 4px solid #EF4444;
+            padding: 12px;
+            margin: 15px 0;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">⚔️ ARENIUM</div>
+        </div>
+
+        <h1>Mời làm Trọng tài</h1>
+
+        <p>Xin chào <strong th:text="${name}">Referee</strong>,</p>
+
+        <p>Bạn đã được mời làm trọng tài cho giải đấu <strong style="color: #4F46E5;" th:text="${tournamentTitle}">Tournament Name</strong> trên nền tảng <strong>Arenium</strong>.</p>
+
+        <div class="info-box">
+            <strong>🎯 Vai trò Trọng tài</strong>
+            <p style="margin-top: 8px; margin-bottom: 0;">Là trọng tài, bạn sẽ có thể:</p>
+            <ul style="margin-top: 8px;">
+                <li>Quản lý và giám sát các trận đấu</li>
+                <li>Check-in đội tham gia</li>
+                <li>Cập nhật kết quả trận đấu</li>
+                <li>Xử lý vi phạm của người chơi</li>
+            </ul>
+        </div>
+
+        <p>Một tài khoản trọng tài đã được tạo cho bạn với email: <strong th:text="${email}">referee@example.com</strong></p>
+
+        <div class="warning">
+            <strong>⚠️ Quan trọng:</strong> Vui lòng xác nhận email và tạo mật khẩu để kích hoạt tài khoản.
+        </div>
+
+        <p><strong>Để kích hoạt tài khoản, vui lòng nhấn vào nút bên dưới:</strong></p>
+
+        <div style="text-align: center;">
+            <a th:href="${verifyUrl}" class="button">Xác nhận Email & Tạo Mật Khẩu</a>
+        </div>
+
+        <p><strong>Sau khi xác nhận email:</strong></p>
+        <ol>
+            <li>Bạn sẽ được yêu cầu tạo mật khẩu mới cho tài khoản</li>
+            <li>Sau đó có thể đăng nhập bằng email và mật khẩu vừa tạo</li>
+            <li>Cập nhật thông tin cá nhân của bạn</li>
+            <li>Bắt đầu làm trọng tài cho các giải đấu</li>
+        </ol>
+
+        <div class="footer">
+            <p>Email này được gửi từ <strong>Arenium</strong></p>
+            <p>© <span th:text="${year}">2025</span> Arenium. All rights reserved.</p>
+            <p>
+                <a th:href="${frontendBaseUrl}" style="color: #4F46E5; text-decoration: none;">
+                    Truy cập Arenium
+                </a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khảo sát đánh giá giải đấu</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #0f172a;
+        }
+        .container {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        .header {
+            text-align: center;
+            padding-bottom: 25px;
+            border-bottom: 3px solid #8b5cf6;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            color: #a78bfa;
+            margin: 0 0 10px 0;
+            font-size: 26px;
+        }
+        .header p {
+            color: #cbd5e1;
+            margin: 0;
+            font-size: 14px;
+        }
+        .trophy-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        .content {
+            margin-bottom: 30px;
+            color: #e2e8f0;
+        }
+        .greeting {
+            font-size: 16px;
+            margin-bottom: 20px;
+            color: #f1f5f9;
+        }
+        .info-box {
+            background-color: rgba(139, 92, 246, 0.1);
+            border-left: 4px solid #8b5cf6;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        .info-box p {
+            margin: 10px 0;
+            color: #cbd5e1;
+        }
+        .info-label {
+            font-weight: bold;
+            color: #a78bfa;
+        }
+        .info-value {
+            color: #f1f5f9;
+        }
+        .highlight-box {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+        }
+        .highlight-box p {
+            color: #ffffff;
+            margin: 10px 0;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: #ffffff !important;
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 16px;
+            margin: 25px 0;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+            transition: transform 0.2s;
+        }
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.5);
+        }
+        .footer {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #475569;
+            margin-top: 30px;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+        .footer p {
+            margin: 5px 0;
+        }
+        .note {
+            background-color: rgba(251, 146, 60, 0.1);
+            border-left: 4px solid #fb923c;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+            color: #fbbf24;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="trophy-icon">🏆</div>
+            <h1>KẾT QUẢ GIẢI ĐẤU</h1>
+            <p>Khảo sát đánh giá & phản hồi</p>
+        </div>
+        
+        <div class="content">
+            <p class="greeting">Xin chào <strong th:text="${playerName}">Tuyển thủ</strong>,</p>
+            
+            <p>Giải đấu <strong th:text="${tournamentTitle}">Tên giải đấu</strong> đã kết thúc thành công! Cảm ơn bạn đã tham gia cùng đội <strong th:text="${teamName}">Tên đội</strong> trong giải đấu này.</p>
+            
+            <div class="info-box">
+                <p><span class="info-label">🎮 Giải đấu:</span> <span class="info-value" th:text="${tournamentTitle}">Tên giải đấu</span></p>
+                <p><span class="info-label">👥 Đội thi đấu:</span> <span class="info-value" th:text="${teamName}">Tên đội</span></p>
+                <p><span class="info-label">📅 Kết thúc:</span> <span class="info-value" th:text="${tournamentEndDate}">DD/MM/YYYY</span></p>
+            </div>
+            
+            <div class="highlight-box">
+                <p><strong>💭 Ý kiến của bạn rất quan trọng!</strong></p>
+                <p>Chúng tôi rất mong nhận được phản hồi từ bạn về trải nghiệm tham gia giải đấu. Đánh giá của bạn sẽ giúp chúng tôi cải thiện chất lượng tổ chức cho các mùa giải tiếp theo.</p>
+            </div>
+            
+            <div style="text-align: center;">
+                <a th:href="${feedbackLink}" class="cta-button">
+                    ✍️ GỬI ĐÁNH GIÁ NGAY
+                </a>
+            </div>
+            
+            <div class="note">
+                <p><strong>📝 Lưu ý:</strong> Mỗi người chơi chỉ có thể gửi đánh giá một lần. Vui lòng hoàn thành khảo sát để chia sẻ trải nghiệm của bạn.</p>
+            </div>
+            
+            <p>Nếu bạn có bất kỳ thắc mắc nào, vui lòng liên hệ với ban tổ chức.</p>
+            
+            <p style="margin-top: 30px;">Trân trọng,<br>
+            <strong style="color: #a78bfa;">Ban Tổ Chức Giải Đấu Arena of Valor</strong></p>
+        </div>
+        
+        <div class="footer">
+            <p>Email này được gửi tự động. Vui lòng không trả lời email này.</p>
+            <p>Liên hệ hỗ trợ: <a href="mailto:support@aov.fptzone.site" style="color: #8b5cf6;">support@aov.fptzone.site</a></p>
+            <p>© 2025 Arena of Valor Tournament Management System</p>
+        </div>
+    </div>
+</body>
+</html>
